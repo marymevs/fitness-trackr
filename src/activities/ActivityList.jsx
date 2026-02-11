@@ -1,8 +1,14 @@
-export default function ActivityList({ activities }) {
+import ActivityListItem from "./ActivityListItem";
+
+export default function ActivityList({ activities, syncActivities }) {
   return (
     <ul>
       {activities.map((activity) => (
-        <li key={activity.id}>{activity.name}</li>
+        <ActivityListItem
+          key={activity.id}
+          activity={activity}
+          syncActivities={syncActivities}
+        />
       ))}
     </ul>
   );
